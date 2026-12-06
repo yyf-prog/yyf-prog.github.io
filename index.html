@@ -115,7 +115,7 @@
 
   /* Hero */
   .hero {
-    padding: 68px 0 48px;
+    padding: 52px 0 32px;
   }
 
   .hero-grid {
@@ -167,7 +167,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 28px;
+    margin-bottom: 0;
   }
 
   .chip {
@@ -622,6 +622,7 @@
         <a href="#projects">Projects &amp; Demos</a>
         <a href="#publications">Publications</a>
         <a href="https://github.com/yyf-prog" target="_blank">GitHub</a>
+        <a href="mailto:3167757737@qq.com">Email</a>
         <a href="assets/Yifei_Yan_Resume.pdf" target="_blank" class="nav-cta">Resume PDF</a>
       </div>
     </div>
@@ -641,20 +642,10 @@
           <span class="chip"><b>●</b> AgiBot A3</span>
           <span class="chip"><b>●</b> EngineAI T800</span>
         </div>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">查看项目与 Demo</a>
-          <a href="assets/Yifei_Yan_Resume.pdf" target="_blank" class="btn btn-secondary">下载简历 PDF</a>
-          <a href="https://github.com/yyf-prog" target="_blank" class="btn btn-secondary">GitHub 主页</a>
-          <a href="mailto:3167757737@qq.com" class="btn btn-secondary">联系邮箱</a>
-        </div>
       </div>
 
       <div class="avatar-card">
-        <img src="assets/avatar.png" alt="闫奕菲">
-        <div class="avatar-meta">
-          <strong>Shanghai · 2027</strong>
-          Rank 1/24 · IEEE SMC
-        </div>
+        <img src="assets/avatar.png" alt="闫奕菲" style="margin-bottom:0;">
       </div>
     </div>
   </header>
@@ -804,15 +795,13 @@
         <article class="project-card">
           <div class="media-pane">
             <div class="media-stage">
-              <img id="g1-real-img" src="assets/g1_real_grasp.png" alt="宇树 G1 真机抓取实拍" style="cursor:zoom-in;" onclick="openModal(this.src)">
+              <video id="g1-real-video" controls preload="metadata" poster="assets/g1_real_demo.jpg">
+                <source src="assets/g1_real_demo.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="media-toolbar">
-              <span>宇树 G1 真机实拍 · 点击放大</span>
-              <div class="tab-btns">
-                <button class="tab-btn active" onclick="switchImg('g1-real-img', 'assets/g1_real_grasp.png', this)">真机抓取</button>
-                <button class="tab-btn" onclick="switchImg('g1-real-img', 'assets/g1_real_glue.png', this)">车窗涂胶</button>
-                <button class="tab-btn" onclick="switchImg('g1-real-img', 'assets/g1_real_pose.png', this)">6-DoF 规划</button>
-              </div>
+              <span>实机演示 · 宇树 G1 抓取与车窗涂胶</span>
+              <span>IEEE SMC</span>
             </div>
           </div>
 
@@ -888,13 +877,15 @@
         <article class="project-card">
           <div class="media-pane">
             <div class="media-stage">
-              <img id="g1-sim-img" src="assets/g1_sim_grasp.png" alt="宇树 G1 家政仿真" style="cursor:zoom-in;" onclick="openModal(this.src)">
+              <video id="g1-sim-video" controls preload="metadata" poster="assets/g1_sim_1.jpg">
+                <source src="assets/g1_sim_1.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="media-toolbar">
-              <span>3DGS + Unity 仿真 · 点击放大</span>
+              <span>3DGS + Unity 家政仿真演示</span>
               <div class="tab-btns">
-                <button class="tab-btn active" onclick="switchImg('g1-sim-img', 'assets/g1_sim_grasp.png', this)">语音抓取递送</button>
-                <button class="tab-btn" onclick="switchImg('g1-sim-img', 'assets/g1_sim_3dgs.png', this)">3DGS 场景重建</button>
+                <button class="tab-btn active" onclick="switchVideo('g1-sim-video', 'assets/g1_sim_1.mp4', 'assets/g1_sim_1.jpg', this)">仿真演示 1</button>
+                <button class="tab-btn" onclick="switchVideo('g1-sim-video', 'assets/g1_sim_2.mp4', 'assets/g1_sim_2.jpg', this)">仿真演示 2</button>
               </div>
             </div>
           </div>
