@@ -664,7 +664,7 @@
     <section class="section" id="projects">
       <div class="sec-head">
         <h2>Projects &amp; Demos</h2>
-        <span>6 个核心机器人项目 · 按时间倒序展示</span>
+        <span>7 个核心机器人项目 · 按时间倒序展示</span>
       </div>
 
       <div class="projects-stack">
@@ -927,6 +927,55 @@
           </div>
         </article>
 
+
+        <!-- 7. 宇树 G1 多技能强化学习仿真 Tree-Learning (2025.10 - 2026.04) -->
+        <article class="project-card">
+          <div class="media-pane">
+            <div class="media-stage">
+              <video id="tree-video" controls preload="metadata" poster="https://yyf-prog.github.io/Tree-learning/frame.png">
+                <source src="https://yyf-prog.github.io/Tree-learning/Tree-learning.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="media-toolbar">
+              <span>宇树 G1 多技能持续学习 · Unity 切换与导航</span>
+              <div class="tab-btns">
+                <button class="tab-btn active" onclick="switchTree('https://yyf-prog.github.io/Tree-learning/Tree-learning.mp4', this)">总览演示</button>
+                <button class="tab-btn" onclick="switchTree('https://yyf-prog.github.io/Tree-learning/auto%20navigation.mp4', this)">自主导航</button>
+                <button class="tab-btn" onclick="switchTree('https://yyf-prog.github.io/Tree-learning/manual%20game.mp4', this)">互动场景</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-pane">
+            <div>
+              <div class="proj-meta">
+                <span>07 · UNITREE G1 RL · 核心开发</span>
+                <span class="proj-date">2025.10 – 2026.04</span>
+              </div>
+              <h3>宇树 G1 多技能强化学习仿真（Tree-Learning）</h3>
+              <ul class="bullet-list">
+                <li>基于宇树 G1 提出多技能持续学习框架，采用“根-支”参数继承实现新技能持续学习且不遗忘旧技能。</li>
+                <li>在 Unity 中制作马里奥式动作切换场景及具身智能小镇自主导航任务，验证多动作丝滑切换与稳定性。</li>
+              </ul>
+              <div class="stat-strip">
+                <span class="stat-pill">根-支参数继承</span>
+                <span class="stat-pill">多动作平滑切换</span>
+                <span class="stat-pill">Unity 自主导航</span>
+              </div>
+              <div class="tech-row">
+                <span class="tech-tag">Unitree G1</span>
+                <span class="tech-tag">Reinforcement Learning</span>
+                <span class="tech-tag">Continual Learning</span>
+                <span class="tech-tag">Unity</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="mini-link" href="https://yyf-prog.github.io/Tree-learning/" target="_blank">在线项目主页 →</a>
+              <a class="mini-link" href="https://github.com/yyf-prog/Tree-learning" target="_blank">GitHub 仓库 →</a>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
@@ -1007,6 +1056,14 @@
 
   function switchDrama(src, btn) {
     document.getElementById('drama-img').src = src;
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function switchTree(src, btn) {
+    const v = document.getElementById('tree-video');
+    v.src = src;
+    v.play().catch(() => {});
     btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
   }
