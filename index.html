@@ -664,173 +664,49 @@
     <section class="section" id="projects">
       <div class="sec-head">
         <h2>Projects &amp; Demos</h2>
-        <span>6 个核心机器人项目 · 按时间顺序展示</span>
+        <span>6 个核心机器人项目 · 按时间倒序展示</span>
       </div>
 
       <div class="projects-stack">
 
-        <!-- 2. 宇树 G1 真机快速抓取部署 (2026.05 - 2026.08) -->
+        <!-- 6. 多机型机器人演绎工作台 / 机器人短剧 (2026.11 - 至今) -->
         <article class="project-card">
           <div class="media-pane">
             <div class="media-stage">
-              <div class="placeholder-stage">
-                <span class="placeholder-badge">2026.05 – 08 · Unitree G1 Real Robot</span>
-                <div class="placeholder-title">30 分钟新物体零样本真机抓取部署</div>
-                <p class="placeholder-sub">将宇树 G1 真机抓取 / 车窗涂胶视频放入 assets/g1_real_demo.mp4 即可直接在此播放</p>
-              </div>
+              <img id="drama-img" src="assets/drama_watermelon.jpg" alt="机器人演绎工作台 3D 排演" style="cursor:zoom-in;" onclick="openModal(this.src)">
             </div>
             <div class="media-toolbar">
-              <span>宇树 G1 真机部署 · 6-DoF 追踪与车窗涂胶</span>
-              <span>IEEE SMC 一作接收</span>
+              <span>3D 舞台排演 · 宇树 G1 + 智元 A3 + X2</span>
+              <div class="tab-btns">
+                <button class="tab-btn active" onclick="switchDrama('assets/drama_watermelon.jpg', this)">猪八戒吃西瓜</button>
+                <button class="tab-btn" onclick="switchDrama('assets/drama_court.jpg', this)">真假美猴王</button>
+              </div>
             </div>
           </div>
 
           <div class="info-pane">
             <div>
               <div class="proj-meta">
-                <span>01 · UNITREE G1 REAL · 核心开发</span>
-                <span class="proj-date">2026.05 – 2026.08</span>
+                <span>01 · MULTI-ROBOT DRAMA · 独立开发</span>
+                <span class="proj-date">2026.11 – 至今</span>
               </div>
-              <h3>宇树 G1 真机快速抓取部署</h3>
+              <h3>多机型机器人演绎工作台</h3>
               <ul class="bullet-list">
-                <li>提出人形机器人快速部署管线，融合基础模型自动标注、3D 重建与零样本 6-DoF 位姿追踪。</li>
-                <li>将新物体上线周期由传统 1–2 天缩短至 30 分钟，在宇树 G1 真机完成抓取与汽车车窗涂胶泛化验证。</li>
+                <li>基于 React / Three.js / FastAPI 开发跨平台 3D 场控桌面端，支持 25 款机器人预览、多演员排练与互动分支演出。</li>
+                <li>打通 Kimodo 文本生成动作、单卡显存调度、MuJoCo 校验、G1 至 A3/X2 跨机型重定向及 CosyVoice3 离线语音克隆。</li>
+                <li>接入智元 A3（LinkSwarm）与 X2（ROS2）真机接口，封装通用代理 robot_agent 适配多品牌机型，支持一键打包与自动验收。</li>
               </ul>
               <div class="stat-strip">
-                <span class="stat-pill">新物体上线 30 分钟</span>
-                <span class="stat-pill">真机抓取 &amp; 涂胶泛化</span>
-                <span class="stat-pill">IEEE SMC 一作</span>
+                <span class="stat-pill">25 款 3D 机型</span>
+                <span class="stat-pill">跨机型重定向</span>
+                <span class="stat-pill">离线桌面安装包</span>
               </div>
               <div class="tech-row">
-                <span class="tech-tag">Unitree G1</span>
-                <span class="tech-tag">FoundationPose</span>
-                <span class="tech-tag">6-DoF Tracking</span>
-                <span class="tech-tag">3D Reconstruction</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 1. 宇树 G1 家政抓取仿真 (2026.04) -->
-        <article class="project-card">
-          <div class="media-pane">
-            <div class="media-stage">
-              <div class="placeholder-stage">
-                <span class="placeholder-badge">2026.04 · Unitree G1 Sim</span>
-                <div class="placeholder-title">3DGS + Unity 家庭场景抓取仿真</div>
-                <p class="placeholder-sub">将 Unity 3DGS 家政仿真演示视频放入 assets/g1_sim_demo.mp4 即可直接在此播放</p>
-              </div>
-            </div>
-            <div class="media-toolbar">
-              <span>宇树 G1 仿真 · 自然语言驱动感知-导航-抓取</span>
-              <span>《系统仿真学报》一作录用</span>
-            </div>
-          </div>
-
-          <div class="info-pane">
-            <div>
-              <div class="proj-meta">
-                <span>02 · UNITREE G1 SIM · 核心开发</span>
-                <span class="proj-date">2026.04</span>
-              </div>
-              <h3>宇树 G1 家政抓取仿真系统</h3>
-              <ul class="bullet-list">
-                <li>参与复旦极本复公司家政抓取项目，基于 3D 高斯泼溅搭建高保真家庭仿真场景。</li>
-                <li>在 Unity 中部署宇树 G1 完成感知-导航-抓取全流程适配，实现自然语言驱动自主找物与抓取。</li>
-              </ul>
-              <div class="stat-strip">
-                <span class="stat-pill">3DGS 高保真仿真</span>
-                <span class="stat-pill">自然语言驱动闭环</span>
-                <span class="stat-pill">系统仿真学报 一作</span>
-              </div>
-              <div class="tech-row">
-                <span class="tech-tag">Unitree G1</span>
-                <span class="tech-tag">3DGS</span>
-                <span class="tech-tag">Unity</span>
-                <span class="tech-tag">Navigation &amp; Grasp</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3. 众擎 T800 强化学习运控 (2026.05 - 2026.06) -->
-        <article class="project-card">
-          <div class="media-pane">
-            <div class="media-stage">
-              <div class="placeholder-stage">
-                <span class="placeholder-badge">2026.05 – 06 · 2026 URKL Top 16</span>
-                <div class="placeholder-title">众擎 T800 强化学习动作训练与切换</div>
-                <p class="placeholder-sub">将众擎 T800 拳击踢腿 MuJoCo 录屏放入 assets/t800_demo.mp4 即可直接在此播放</p>
-              </div>
-            </div>
-            <div class="media-toolbar">
-              <span>众擎 T800 格斗动作 · Isaac Sim → MuJoCo</span>
-              <span>2026 URKL 16 强</span>
-            </div>
-          </div>
-
-          <div class="info-pane">
-            <div>
-              <div class="proj-meta">
-                <span>03 · ENGINEAI T800 · 核心开发</span>
-                <span class="proj-date">2026.05 – 2026.06</span>
-              </div>
-              <h3>众擎 T800 强化学习运动控制</h3>
-              <ul class="bullet-list">
-                <li>基于众擎 T800 与 BeyondMimic 在 Isaac Sim 中对拳击踢腿动作进行快速强化学习训练。</li>
-                <li>调优 PD 参数与自然频率后部署至 MuJoCo 实现多动作平滑切换，晋级 2026 URKL 16 强。</li>
-              </ul>
-              <div class="stat-strip">
-                <span class="stat-pill">2026 URKL 16 强</span>
-                <span class="stat-pill">Isaac Sim → MuJoCo</span>
-                <span class="stat-pill">动作平滑切换</span>
-              </div>
-              <div class="tech-row">
-                <span class="tech-tag">EngineAI T800</span>
-                <span class="tech-tag">BeyondMimic</span>
-                <span class="tech-tag">Isaac Sim</span>
-                <span class="tech-tag">MuJoCo</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 4. 智元养老服务仿真抓取 Demo (2026.08) -->
-        <article class="project-card">
-          <div class="media-pane">
-            <div class="media-stage">
-              <div class="placeholder-stage">
-                <span class="placeholder-badge">2026.08 · AgiBot Eldercare Sim</span>
-                <div class="placeholder-title">智元养老服务仿真抓取 Demo</div>
-                <p class="placeholder-sub">将智元养老服务仿真抓取录屏放入 assets/agibot_eldercare_demo.mp4 即可直接在此播放</p>
-              </div>
-            </div>
-            <div class="media-toolbar">
-              <span>智元机器人 · 康养与居家服务仿真抓取</span>
-              <span>2026.08</span>
-            </div>
-          </div>
-
-          <div class="info-pane">
-            <div>
-              <div class="proj-meta">
-                <span>04 · AGIBOT ELDERCARE · 独立开发</span>
-                <span class="proj-date">2026.08</span>
-              </div>
-              <h3>智元养老服务仿真抓取 Demo</h3>
-              <ul class="bullet-list">
-                <li>面向康养与居家养老服务场景，基于智元机器人搭建室内仿真抓取与物体递送交互 Demo。</li>
-                <li>完成典型生活物品识别定位、抓取操作与场景交互流程验证。</li>
-              </ul>
-              <div class="stat-strip">
-                <span class="stat-pill">养老服务场景</span>
-                <span class="stat-pill">仿真抓取与递送</span>
-              </div>
-              <div class="tech-row">
-                <span class="tech-tag">AgiBot</span>
-                <span class="tech-tag">Simulation</span>
-                <span class="tech-tag">Manipulation</span>
-                <span class="tech-tag">Eldercare Demo</span>
+                <span class="tech-tag">React / TypeScript</span>
+                <span class="tech-tag">Three.js / URDF</span>
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">Kimodo / MuJoCo</span>
+                <span class="tech-tag">CosyVoice3</span>
               </div>
             </div>
           </div>
@@ -857,7 +733,7 @@
           <div class="info-pane">
             <div>
               <div class="proj-meta">
-                <span>05 · AGIBOT X2 TEACHER · 独立开发</span>
+                <span>02 · AGIBOT X2 TEACHER · 独立开发</span>
                 <span class="proj-date">2026.10 – 2026.11</span>
               </div>
               <h3>智元灵犀 X2 机器人课堂授课系统</h3>
@@ -884,44 +760,168 @@
           </div>
         </article>
 
-        <!-- 6. 多机型机器人演绎工作台 / 机器人短剧 (2026.11 - 至今) -->
+        <!-- 4. 智元养老服务仿真抓取 Demo (2026.08) -->
         <article class="project-card">
           <div class="media-pane">
             <div class="media-stage">
-              <img id="drama-img" src="assets/drama_watermelon.jpg" alt="机器人演绎工作台 3D 排演" style="cursor:zoom-in;" onclick="openModal(this.src)">
+              <div class="placeholder-stage">
+                <span class="placeholder-badge">2026.08 · AgiBot Eldercare Sim</span>
+                <div class="placeholder-title">智元养老服务仿真抓取 Demo</div>
+                <p class="placeholder-sub">将智元养老服务仿真抓取录屏放入 assets/agibot_eldercare_demo.mp4 即可直接在此播放</p>
+              </div>
             </div>
             <div class="media-toolbar">
-              <span>3D 舞台排演 · 宇树 G1 + 智元 A3 + X2</span>
-              <div class="tab-btns">
-                <button class="tab-btn active" onclick="switchDrama('assets/drama_watermelon.jpg', this)">猪八戒吃西瓜</button>
-                <button class="tab-btn" onclick="switchDrama('assets/drama_court.jpg', this)">真假美猴王</button>
-              </div>
+              <span>智元机器人 · 康养与居家服务仿真抓取</span>
+              <span>2026.08</span>
             </div>
           </div>
 
           <div class="info-pane">
             <div>
               <div class="proj-meta">
-                <span>06 · MULTI-ROBOT DRAMA · 独立开发</span>
-                <span class="proj-date">2026.11 – 至今</span>
+                <span>03 · AGIBOT ELDERCARE · 独立开发</span>
+                <span class="proj-date">2026.08</span>
               </div>
-              <h3>多机型机器人演绎工作台</h3>
+              <h3>智元养老服务仿真抓取 Demo</h3>
               <ul class="bullet-list">
-                <li>基于 React / Three.js / FastAPI 开发跨平台 3D 场控桌面端，支持 25 款机器人预览、多演员排练与互动分支演出。</li>
-                <li>打通 Kimodo 文本生成动作、单卡显存调度、MuJoCo 校验、G1 至 A3/X2 跨机型重定向及 CosyVoice3 离线语音克隆。</li>
-                <li>接入智元 A3（LinkSwarm）与 X2（ROS2）真机接口，封装通用代理 robot_agent 适配多品牌机型，支持一键打包与自动验收。</li>
+                <li>面向康养与居家养老服务场景，基于智元机器人搭建室内仿真抓取与物体递送交互 Demo。</li>
+                <li>完成典型生活物品识别定位、抓取操作与场景交互流程验证。</li>
               </ul>
               <div class="stat-strip">
-                <span class="stat-pill">25 款 3D 机型</span>
-                <span class="stat-pill">跨机型重定向</span>
-                <span class="stat-pill">离线桌面安装包</span>
+                <span class="stat-pill">养老服务场景</span>
+                <span class="stat-pill">仿真抓取与递送</span>
               </div>
               <div class="tech-row">
-                <span class="tech-tag">React / TypeScript</span>
-                <span class="tech-tag">Three.js / URDF</span>
-                <span class="tech-tag">FastAPI</span>
-                <span class="tech-tag">Kimodo / MuJoCo</span>
-                <span class="tech-tag">CosyVoice3</span>
+                <span class="tech-tag">AgiBot</span>
+                <span class="tech-tag">Simulation</span>
+                <span class="tech-tag">Manipulation</span>
+                <span class="tech-tag">Eldercare Demo</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. 宇树 G1 真机快速抓取部署 (2026.05 - 2026.08) -->
+        <article class="project-card">
+          <div class="media-pane">
+            <div class="media-stage">
+              <div class="placeholder-stage">
+                <span class="placeholder-badge">2026.05 – 08 · Unitree G1 Real Robot</span>
+                <div class="placeholder-title">30 分钟新物体零样本真机抓取部署</div>
+                <p class="placeholder-sub">将宇树 G1 真机抓取 / 车窗涂胶视频放入 assets/g1_real_demo.mp4 即可直接在此播放</p>
+              </div>
+            </div>
+            <div class="media-toolbar">
+              <span>宇树 G1 真机部署 · 6-DoF 追踪与车窗涂胶</span>
+              <span>IEEE SMC 一作接收</span>
+            </div>
+          </div>
+
+          <div class="info-pane">
+            <div>
+              <div class="proj-meta">
+                <span>04 · UNITREE G1 REAL · 核心开发</span>
+                <span class="proj-date">2026.05 – 2026.08</span>
+              </div>
+              <h3>宇树 G1 真机快速抓取部署</h3>
+              <ul class="bullet-list">
+                <li>提出人形机器人快速部署管线，融合基础模型自动标注、3D 重建与零样本 6-DoF 位姿追踪。</li>
+                <li>将新物体上线周期由传统 1–2 天缩短至 30 分钟，在宇树 G1 真机完成抓取与汽车车窗涂胶泛化验证。</li>
+              </ul>
+              <div class="stat-strip">
+                <span class="stat-pill">新物体上线 30 分钟</span>
+                <span class="stat-pill">真机抓取 &amp; 涂胶泛化</span>
+                <span class="stat-pill">IEEE SMC 一作</span>
+              </div>
+              <div class="tech-row">
+                <span class="tech-tag">Unitree G1</span>
+                <span class="tech-tag">FoundationPose</span>
+                <span class="tech-tag">6-DoF Tracking</span>
+                <span class="tech-tag">3D Reconstruction</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. 众擎 T800 强化学习运控 (2026.05 - 2026.06) -->
+        <article class="project-card">
+          <div class="media-pane">
+            <div class="media-stage">
+              <div class="placeholder-stage">
+                <span class="placeholder-badge">2026.05 – 06 · 2026 URKL Top 16</span>
+                <div class="placeholder-title">众擎 T800 强化学习动作训练与切换</div>
+                <p class="placeholder-sub">将众擎 T800 拳击踢腿 MuJoCo 录屏放入 assets/t800_demo.mp4 即可直接在此播放</p>
+              </div>
+            </div>
+            <div class="media-toolbar">
+              <span>众擎 T800 格斗动作 · Isaac Sim → MuJoCo</span>
+              <span>2026 URKL 16 强</span>
+            </div>
+          </div>
+
+          <div class="info-pane">
+            <div>
+              <div class="proj-meta">
+                <span>05 · ENGINEAI T800 · 核心开发</span>
+                <span class="proj-date">2026.05 – 2026.06</span>
+              </div>
+              <h3>众擎 T800 强化学习运动控制</h3>
+              <ul class="bullet-list">
+                <li>基于众擎 T800 与 BeyondMimic 在 Isaac Sim 中对拳击踢腿动作进行快速强化学习训练。</li>
+                <li>调优 PD 参数与自然频率后部署至 MuJoCo 实现多动作平滑切换，晋级 2026 URKL 16 强。</li>
+              </ul>
+              <div class="stat-strip">
+                <span class="stat-pill">2026 URKL 16 强</span>
+                <span class="stat-pill">Isaac Sim → MuJoCo</span>
+                <span class="stat-pill">动作平滑切换</span>
+              </div>
+              <div class="tech-row">
+                <span class="tech-tag">EngineAI T800</span>
+                <span class="tech-tag">BeyondMimic</span>
+                <span class="tech-tag">Isaac Sim</span>
+                <span class="tech-tag">MuJoCo</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1. 宇树 G1 家政抓取仿真 (2026.04) -->
+        <article class="project-card">
+          <div class="media-pane">
+            <div class="media-stage">
+              <div class="placeholder-stage">
+                <span class="placeholder-badge">2026.04 · Unitree G1 Sim</span>
+                <div class="placeholder-title">3DGS + Unity 家庭场景抓取仿真</div>
+                <p class="placeholder-sub">将 Unity 3DGS 家政仿真演示视频放入 assets/g1_sim_demo.mp4 即可直接在此播放</p>
+              </div>
+            </div>
+            <div class="media-toolbar">
+              <span>宇树 G1 仿真 · 自然语言驱动感知-导航-抓取</span>
+              <span>《系统仿真学报》一作录用</span>
+            </div>
+          </div>
+
+          <div class="info-pane">
+            <div>
+              <div class="proj-meta">
+                <span>06 · UNITREE G1 SIM · 核心开发</span>
+                <span class="proj-date">2026.04</span>
+              </div>
+              <h3>宇树 G1 家政抓取仿真系统</h3>
+              <ul class="bullet-list">
+                <li>参与复旦极本复公司家政抓取项目，基于 3D 高斯泼溅搭建高保真家庭仿真场景。</li>
+                <li>在 Unity 中部署宇树 G1 完成感知-导航-抓取全流程适配，实现自然语言驱动自主找物与抓取。</li>
+              </ul>
+              <div class="stat-strip">
+                <span class="stat-pill">3DGS 高保真仿真</span>
+                <span class="stat-pill">自然语言驱动闭环</span>
+                <span class="stat-pill">系统仿真学报 一作</span>
+              </div>
+              <div class="tech-row">
+                <span class="tech-tag">Unitree G1</span>
+                <span class="tech-tag">3DGS</span>
+                <span class="tech-tag">Unity</span>
+                <span class="tech-tag">Navigation &amp; Grasp</span>
               </div>
             </div>
           </div>
