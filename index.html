@@ -304,6 +304,10 @@
     border-color: var(--border-accent);
   }
 
+  .project-card.no-media {
+    grid-template-columns: 1fr;
+  }
+
   .media-pane {
     background: #060B14;
     position: relative;
@@ -660,20 +664,8 @@
 
       <div class="projects-stack">
 
-        <!-- 6. 多机型机器人演绎工作台 / 机器人短剧 (2026.11 - 至今) -->
-        <article class="project-card">
-          <div class="media-pane">
-            <div class="media-stage">
-              <img id="drama-img" src="assets/drama_watermelon.jpg" alt="机器人演绎工作台 3D 排演" style="cursor:zoom-in;" onclick="openModal(this.src)">
-            </div>
-            <div class="media-toolbar">
-              <span>3D 舞台排演 · 宇树 G1 + 智元 A3 + X2</span>
-              <div class="tab-btns">
-                <button class="tab-btn active" onclick="switchDrama('assets/drama_watermelon.jpg', this)">猪八戒吃西瓜</button>
-                <button class="tab-btn" onclick="switchDrama('assets/drama_court.jpg', this)">真假美猴王</button>
-              </div>
-            </div>
-          </div>
+        <!-- 1. 多机型机器人演绎工作台 (2026.11 - 至今) -->
+        <article class="project-card no-media">
 
           <div class="info-pane">
             <div>
