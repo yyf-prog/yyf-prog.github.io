@@ -921,16 +921,17 @@
         <article class="project-card">
           <div class="media-pane">
             <div class="media-stage">
-              <video id="tree-video" controls preload="metadata" poster="https://yyf-prog.github.io/Tree-learning/frame.png">
-                <source src="https://yyf-prog.github.io/Tree-learning/Tree-learning.mp4" type="video/mp4">
-              </video>
+              <video id="tree-video" controls playsinline preload="auto" src="https://yyf-prog.github.io/Tree-learning/video1.mp4"></video>
             </div>
             <div class="media-toolbar">
-              <span>宇树 G1 多技能持续学习 · Unity 切换与导航</span>
-              <div class="tab-btns">
-                <button class="tab-btn active" onclick="switchTree('https://yyf-prog.github.io/Tree-learning/Tree-learning.mp4', this)">总览演示</button>
-                <button class="tab-btn" onclick="switchTree('https://yyf-prog.github.io/Tree-learning/auto%20navigation.mp4', this)">自主导航</button>
-                <button class="tab-btn" onclick="switchTree('https://yyf-prog.github.io/Tree-learning/manual%20game.mp4', this)">互动场景</button>
+              <span>11 项技能 &amp; 下游应用</span>
+              <div class="tab-btns" style="flex-wrap:wrap; justify-content:flex-end;">
+                <button class="tab-btn active" onclick="switchTree('https://yyf-prog.github.io/Tree-learning/video1.mp4', this)">总览</button>
+                <button class="tab-btn" onclick="switchTree('https://yyf-prog.github.io/Tree-learning/auto%20game.mp4', this)">马里奥闯关</button>
+                <button class="tab-btn" onclick="switchTree('https://yyf-prog.github.io/Tree-learning/video3.mp4', this)">园林导航</button>
+                <button class="tab-btn" onclick="switchTree('https://yyf-prog.github.io/Tree-learning/moe6.mp4', this)">踢腿</button>
+                <button class="tab-btn" onclick="switchTree('https://yyf-prog.github.io/Tree-learning/moe8.mp4', this)">俯卧撑</button>
+                <button class="tab-btn" onclick="switchTree('https://yyf-prog.github.io/Tree-learning/moe10.mp4', this)">起身</button>
               </div>
             </div>
           </div>
@@ -1052,6 +1053,7 @@
   function switchTree(src, btn) {
     const v = document.getElementById('tree-video');
     v.src = src;
+    v.load();
     v.play().catch(() => {});
     btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -1067,6 +1069,7 @@
     const v = document.getElementById(videoId);
     v.poster = poster;
     v.src = src;
+    v.load();
     v.play().catch(() => {});
     btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
