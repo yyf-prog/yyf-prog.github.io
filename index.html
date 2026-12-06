@@ -719,7 +719,7 @@
               <video id="x2-video" controls preload="metadata" poster="assets/x2_cover.jpg">
                 <source src="https://raw.githubusercontent.com/yyf-prog/agibot-competition-materials/main/videos/X2_Classroom_Demo.mp4" type="video/mp4">
               </video>
-              <img id="x2-arch-img" src="assets/x2_arch.jpg" alt="X2 System Architecture" style="display:none; cursor:zoom-in;" onclick="openModal(this.src)">
+              <img id="x2-arch-img" src="assets/x2_arch.png" alt="X2 System Architecture" style="display:none; cursor:zoom-in;" onclick="openModal(this.src)">
             </div>
             <div class="media-toolbar">
               <span>实拍演示 · 5m30s 课堂实测</span>
@@ -805,15 +805,15 @@
         <article class="project-card">
           <div class="media-pane">
             <div class="media-stage">
-              <div class="placeholder-stage">
-                <span class="placeholder-badge">2026.05 – 08 · Unitree G1 Real Robot</span>
-                <div class="placeholder-title">30 分钟新物体零样本真机抓取部署</div>
-                <p class="placeholder-sub">将宇树 G1 真机抓取 / 车窗涂胶视频放入 assets/g1_real_demo.mp4 即可直接在此播放</p>
-              </div>
+              <img id="g1-real-img" src="assets/g1_real_grasp.png" alt="宇树 G1 真机抓取实拍" style="cursor:zoom-in;" onclick="openModal(this.src)">
             </div>
             <div class="media-toolbar">
-              <span>宇树 G1 真机部署 · 6-DoF 追踪与车窗涂胶</span>
-              <span>IEEE SMC 一作接收</span>
+              <span>宇树 G1 真机实拍 · 点击放大</span>
+              <div class="tab-btns">
+                <button class="tab-btn active" onclick="switchImg('g1-real-img', 'assets/g1_real_grasp.png', this)">真机抓取</button>
+                <button class="tab-btn" onclick="switchImg('g1-real-img', 'assets/g1_real_glue.png', this)">车窗涂胶</button>
+                <button class="tab-btn" onclick="switchImg('g1-real-img', 'assets/g1_real_pose.png', this)">6-DoF 规划</button>
+              </div>
             </div>
           </div>
 
@@ -889,15 +889,14 @@
         <article class="project-card">
           <div class="media-pane">
             <div class="media-stage">
-              <div class="placeholder-stage">
-                <span class="placeholder-badge">2026.04 – 05 · Unitree G1 Sim</span>
-                <div class="placeholder-title">3DGS + Unity 家庭场景抓取仿真</div>
-                <p class="placeholder-sub">将 Unity 3DGS 家政仿真演示视频放入 assets/g1_sim_demo.mp4 即可直接在此播放</p>
-              </div>
+              <img id="g1-sim-img" src="assets/g1_sim_grasp.png" alt="宇树 G1 家政仿真" style="cursor:zoom-in;" onclick="openModal(this.src)">
             </div>
             <div class="media-toolbar">
-              <span>宇树 G1 仿真 · 自然语言驱动感知-导航-抓取</span>
-              <span>《系统仿真学报》一作录用</span>
+              <span>3DGS + Unity 仿真 · 点击放大</span>
+              <div class="tab-btns">
+                <button class="tab-btn active" onclick="switchImg('g1-sim-img', 'assets/g1_sim_grasp.png', this)">语音抓取递送</button>
+                <button class="tab-btn" onclick="switchImg('g1-sim-img', 'assets/g1_sim_3dgs.png', this)">3DGS 场景重建</button>
+              </div>
             </div>
           </div>
 
@@ -1064,6 +1063,12 @@
     const v = document.getElementById('tree-video');
     v.src = src;
     v.play().catch(() => {});
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function switchImg(imgId, src, btn) {
+    document.getElementById(imgId).src = src;
     btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
   }
