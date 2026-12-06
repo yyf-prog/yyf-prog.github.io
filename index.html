@@ -764,15 +764,18 @@
         <article class="project-card">
           <div class="media-pane">
             <div class="media-stage">
-              <div class="placeholder-stage">
-                <span class="placeholder-badge">2026.08 · AgiBot Eldercare Sim</span>
-                <div class="placeholder-title">智元养老服务仿真抓取 Demo</div>
-                <p class="placeholder-sub">将智元养老服务仿真抓取录屏放入 assets/agibot_eldercare_demo.mp4 即可直接在此播放</p>
-              </div>
+              <video id="elder-video" controls preload="metadata" poster="assets/eldercare_1.jpg">
+                <source src="assets/eldercare_1.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="media-toolbar">
-              <span>智元机器人 · 康养与居家服务仿真抓取</span>
-              <span>2026.08</span>
+              <span>4 段实录演示 · 语音寻物导航抓取</span>
+              <div class="tab-btns">
+                <button class="tab-btn active" onclick="switchVideo('elder-video', 'assets/eldercare_1.mp4', 'assets/eldercare_1.jpg', this)">Demo 1</button>
+                <button class="tab-btn" onclick="switchVideo('elder-video', 'assets/eldercare_2.mp4', 'assets/eldercare_2.jpg', this)">Demo 2</button>
+                <button class="tab-btn" onclick="switchVideo('elder-video', 'assets/eldercare_3.mp4', 'assets/eldercare_3.jpg', this)">Demo 3</button>
+                <button class="tab-btn" onclick="switchVideo('elder-video', 'assets/eldercare_4.mp4', 'assets/eldercare_4.jpg', this)">Demo 4</button>
+              </div>
             </div>
           </div>
 
@@ -1069,6 +1072,15 @@
 
   function switchImg(imgId, src, btn) {
     document.getElementById(imgId).src = src;
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function switchVideo(videoId, src, poster, btn) {
+    const v = document.getElementById(videoId);
+    v.poster = poster;
+    v.src = src;
+    v.play().catch(() => {});
     btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
   }
