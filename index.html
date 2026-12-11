@@ -231,7 +231,6 @@
   .chip:nth-child(3) i { background: var(--violet); box-shadow: 0 0 10px var(--violet); }
   .chip:nth-child(4) i { background: var(--pink); box-shadow: 0 0 10px var(--pink); }
 
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
     display: inline-flex;
     align-items: center;
@@ -632,11 +631,6 @@
           <span class="chip"><i></i> AgiBot A3</span>
           <span class="chip"><i></i> EngineAI T800</span>
         </div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">浏览项目 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-glass" href="assets/Yifei_Yan_Resume.pdf" target="_blank" rel="noopener">下载简历 PDF</a>
-          <a class="btn btn-glass" href="mailto:3167757737@qq.com">联系我</a>
-        </div>
       </div>
 
       <div class="hero-side reveal" style="--d:.12s">
@@ -838,7 +832,7 @@
               </div>
             </div>
             <div class="card-links">
-              <a class="paper-btn" href="https://link.cnki.net/doi/10.16182/j.issn1004731x.joss.26-0559" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v16H6.5A2.5 2.5 0 004 21.5V5.5zM8 7h7M8 11h7"/></svg>查看系统仿真学报论文 →</a>
+              <a class="paper-btn" href="assets/Joss_Paper_Yifei_Yan.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v16H6.5A2.5 2.5 0 004 21.5V5.5zM8 7h7M8 11h7"/></svg>查看系统仿真学报论文 →</a>
             </div>
           </div>
         </article>
@@ -996,6 +990,9 @@
     ? 'assets/Yifei_Yan_Resume.pdf'
     : 'https://yyf-prog.github.io/assets/Yifei_Yan_Resume.pdf';
   document.querySelectorAll('a[href="assets/Yifei_Yan_Resume.pdf"]').forEach(a => { a.href = pdfUrl; });
+  document.querySelectorAll('a[href="assets/Joss_Paper_Yifei_Yan.pdf"]').forEach(a => {
+    a.href = new URL('assets/Joss_Paper_Yifei_Yan.pdf', document.baseURI).href;
+  });
 
   // 光标跟随玻璃高光
   document.querySelectorAll('.spot').forEach(el => {
