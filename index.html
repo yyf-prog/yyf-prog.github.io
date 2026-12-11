@@ -612,9 +612,8 @@
       </a>
       <div class="nav-links">
         <a href="#projects">Projects &amp; Demos</a>
-        <a href="#publications">Publications</a>
+        <a href="#publications">Publications &amp; Honors</a>
         <a href="https://github.com/yyf-prog" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:3167757737@qq.com">Email</a>
         <a href="assets/Yifei_Yan_Resume.pdf" target="_blank" rel="noopener" class="nav-cta">Resume PDF ↗</a>
       </div>
     </div>
@@ -708,7 +707,7 @@
                 <li>两轮真实课堂回收 23 份问卷获高认可，并受邀赴湖南大学公开宣讲展示。</li>
               </ul>
               <div class="stat-strip">
-                <span class="stat-pill">45/45 问答准确</span><span class="stat-pill">1.77s 首句回应</span><span class="stat-pill">0.60s 断点续讲</span>
+                <span class="stat-pill">三板协同架构</span><span class="stat-pill">语音打断问答</span><span class="stat-pill">YOLOv7 板端点名</span>
               </div>
             </div>
           </div>
@@ -991,6 +990,13 @@
   }
 
   /* ===== 视觉交互增强 ===== */
+  // 修正 PDF 链接：本地/预览环境指向线上真实地址，GitHub Pages 上用本地相对路径
+  const isGithubPages = location.hostname.endsWith('github.io');
+  const pdfUrl = isGithubPages
+    ? 'assets/Yifei_Yan_Resume.pdf'
+    : 'https://yyf-prog.github.io/assets/Yifei_Yan_Resume.pdf';
+  document.querySelectorAll('a[href="assets/Yifei_Yan_Resume.pdf"]').forEach(a => { a.href = pdfUrl; });
+
   // 光标跟随玻璃高光
   document.querySelectorAll('.spot').forEach(el => {
     el.addEventListener('pointermove', e => {
