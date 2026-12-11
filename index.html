@@ -31,7 +31,7 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 20px; }
 
   body {
     font-family: "Space Grotesk", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -838,6 +838,9 @@
                 <span class="stat-pill">3DGS 高保真仿真</span><span class="stat-pill">自然语言驱动闭环</span><span class="stat-pill">系统仿真学报 一作</span>
               </div>
             </div>
+            <div class="card-links">
+              <a class="paper-btn" href="https://link.cnki.net/doi/10.16182/j.issn1004731x.joss.26-0559" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v16H6.5A2.5 2.5 0 004 21.5V5.5zM8 7h7M8 11h7"/></svg>查看系统仿真学报论文 →</a>
+            </div>
           </div>
         </article>
 
@@ -1007,11 +1010,18 @@
     progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
     toTop.classList.toggle('show', window.scrollY > 480);
     let current = '';
-    sections.forEach(s => { if (s && s.getBoundingClientRect().top <= 160) current = '#' + s.id; });
+    const line = window.innerHeight * 0.85;
+    sections.forEach(s => { if (s && s.getBoundingClientRect().top <= line) current = '#' + s.id; });
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === current));
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // 点击锚点时立即高亮，不等滚动动画
+  navLinks.forEach(a => a.addEventListener('click', () => {
+    navLinks.forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+  }));
 
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
