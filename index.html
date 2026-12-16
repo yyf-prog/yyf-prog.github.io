@@ -255,6 +255,7 @@
     max-width: 650px;
     margin-bottom: 26px;
   }
+  .hero-desc p + p { margin-top: 12px; }
   .robot-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
   .chip {
     display: inline-flex;
@@ -719,9 +720,10 @@
     <div class="container hero-grid">
       <div class="hero-copy reveal">
         <h1><span class="name">闫奕菲</span><span class="en">YIFEI YAN</span></h1>
-        <p class="hero-desc">
-          上海大学未来技术学院机器人工程本科生（专业排名 1/24）。聚焦人形机器人真机部署、多模态交互应用、动作重定向与仿真到真机快速原型交付。
-        </p>
+        <div class="hero-desc">
+          <p>我是上海大学未来技术学院机器人工程专业本科生（专业排名 1/24），主要研究人形机器人的多模态交互与运动控制。我在仿真中用强化学习训练机器人动作，也独立开发了支持跨机型动作重定向的机器人演绎工作台。</p>
+          <p>我开发的智元 X2 授课系统已用于两轮真实课堂教学，机器人能在授课中回答学生提问，再从中断处继续讲解。在宇树 G1 真机上，我带队实现了语音驱动的自主导航、抓取与递送，并与团队将新物体的抓取部署时间缩短至 30 分钟。</p>
+        </div>
         <div class="robot-chips">
           <span class="chip"><i></i> Unitree G1</span>
           <span class="chip"><i></i> AgiBot X2</span>
