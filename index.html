@@ -394,6 +394,7 @@
   .projects-stack > .project-card:first-child h3 { font-size: 27px; }
   .projects-stack > .project-card:first-child .bullet-list { font-size: 15px; }
   .project-card {
+    scroll-margin-top: 90px;
     border-radius: var(--radius-xl);
     overflow: hidden;
     display: grid;
@@ -499,24 +500,16 @@
     box-shadow: 0 0 16px rgba(90,216,255,.15);
   }
 
-  .placeholder-stage {
-    width: 100%; height: 100%;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    padding: 26px; text-align: center;
-    background:
-      radial-gradient(circle at 50% 35%, rgba(90,216,255,.16), transparent 62%),
-      radial-gradient(circle at 85% 85%, rgba(167,139,250,.14), transparent 55%),
-      linear-gradient(145deg, #081226 0%, #0c1630 100%);
+  .media-stage iframe {
+    display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; border: 0;
   }
-  .placeholder-badge {
-    font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase;
-    color: var(--cyan); border: 1px solid rgba(90,216,255,.35);
-    background: rgba(90,216,255,.08);
-    padding: 5px 13px; border-radius: 999px; margin-bottom: 14px;
+  #g1-deployment, #g1-navigation { grid-template-rows: auto 1fr; }
+  @media (min-width: 861px) {
+    .projects-stack > .project-card:last-child:nth-child(even) {
+      grid-column: 1 / -1;
+      grid-template-columns: 1.08fr 1fr;
+    }
   }
-  .placeholder-title { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
-  .placeholder-sub { font-size: 12.5px; color: var(--muted); max-width: 340px; }
 
   .info-pane { padding: 32px 34px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
   .proj-meta {
@@ -756,7 +749,7 @@
         <div>
           <h2>Projects &amp; Demos</h2>
         </div>
-        <span>7 个核心机器人项目 · 按时间倒序展示</span>
+        <span>8 个核心机器人项目 · 按时间倒序展示</span>
       </div>
 
       <div class="projects-stack">
@@ -847,11 +840,10 @@
           </div>
         </article>
 
-        <!-- 04 宇树 G1 真机快速抓取与导航抓取部署 -->
-        <article class="project-card glass spot reveal">
+        <article id="g1-deployment" class="project-card glass spot reveal">
           <div class="media-pane">
             <div class="media-stage">
-              <video id="g1-real-video" controls preload="metadata" poster="assets/g1_real_demo.jpg">
+              <video id="g1-real-video" controls playsinline preload="metadata" poster="assets/g1_real_demo.jpg">
                 <source src="assets/g1_real_demo.mp4" type="video/mp4">
               </video>
             </div>
@@ -862,10 +854,10 @@
                 <span class="proj-idx">04 · UNITREE G1 REAL · 核心开发</span>
                 <span class="proj-date">2026.05 – 2026.08</span>
               </div>
-              <h3>宇树 G1 真机快速抓取与导航抓取部署</h3>
+              <h3>宇树 G1 真机抓取快速部署</h3>
               <ul class="bullet-list">
-                <li>快速部署真机：融合自动标注、SAM 3D 重建与 FoundationPose 6-DoF 追踪，将新物体上线缩至 30 分钟，完成宇树 G1 真机抓取验证（IEEE SMC）。</li>
-                <li>导航抓取真机：在复旦合作横向项目中带队落地，在宇树 G1 真机实现自主导航与视觉引导抓取递送闭环（系统仿真学报）。</li>
+                <li>结合自动标注与 SAM 3D 重建，将新物体的抓取部署时间缩短至 30 分钟。</li>
+                <li>用 FoundationPose 跟踪物体的六自由度位姿，完成 G1 真机抓取验证。</li>
               </ul>
               <div class="stat-strip">
                 <span class="stat-pill">新物体上线 30 分钟</span><span class="stat-pill">宇树 G1 真机抓取</span><span class="stat-pill">IEEE SMC 一作</span>
@@ -877,21 +869,47 @@
           </div>
         </article>
 
-        <!-- 05 众擎 T800 强化学习运动控制 -->
-        <article class="project-card glass spot reveal">
+        <article id="g1-navigation" class="project-card glass spot reveal">
           <div class="media-pane">
             <div class="media-stage">
-              <div class="placeholder-stage">
-                <span class="placeholder-badge">2026.05 – 06 · 2026 URKL Top 16</span>
-                <div class="placeholder-title">众擎 T800 强化学习动作训练与切换</div>
-                <p class="placeholder-sub">将众擎 T800 拳击踢腿 MuJoCo 录屏放入 assets/t800_demo.mp4 即可直接在此播放</p>
-              </div>
+              <iframe title="宇树 G1 语音驱动自主导航抓取真机演示" loading="lazy" allowfullscreen
+                src="https://player.bilibili.com/player.html?bvid=BV1JV346BEox&amp;p=1&amp;autoplay=0&amp;danmaku=0"></iframe>
             </div>
           </div>
           <div class="info-pane">
             <div>
               <div class="proj-meta">
-                <span class="proj-idx">05 · ENGINEAI T800 · 核心开发</span>
+                <span class="proj-idx">05 · UNITREE G1 NAV · 核心开发</span>
+                <span class="proj-date">2026.05 – 2026.08</span>
+              </div>
+              <h3>宇树 G1 语音驱动自主导航抓取</h3>
+              <ul class="bullet-list">
+                <li>在复旦合作横向项目中，带队将语音驱动的导航抓取系统部署到宇树 G1 真机。</li>
+                <li>机器人接收语音指令后自主导航到目标位置，在视觉引导下抓取物品并完成递送。</li>
+              </ul>
+              <div class="stat-strip">
+                <span class="stat-pill">语音指令</span><span class="stat-pill">自主导航</span><span class="stat-pill">视觉抓取与递送</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="paper-btn" href="https://www.bilibili.com/video/BV1JV346BEox/" target="_blank" rel="noopener">在 B 站观看 →</a>
+              <a class="paper-btn" href="assets/Joss_Paper_Yifei_Yan.pdf" target="_blank" rel="noopener">查看系统仿真学报论文 →</a>
+            </div>
+          </div>
+        </article>
+
+        <article id="t800" class="project-card glass spot reveal">
+          <div class="media-pane">
+            <div class="media-stage">
+              <video id="t800-video" controls playsinline preload="metadata" poster="assets/t800_demo.jpg">
+                <source src="assets/t800_demo.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="info-pane">
+            <div>
+              <div class="proj-meta">
+                <span class="proj-idx">06 · ENGINEAI T800 · 核心开发</span>
                 <span class="proj-date">2026.05 – 2026.06</span>
               </div>
               <h3>众擎 T800 强化学习运动控制</h3>
@@ -906,7 +924,7 @@
           </div>
         </article>
 
-        <!-- 06 宇树 G1 家政抓取仿真系统 -->
+        <!-- 07 宇树 G1 家政抓取仿真系统 -->
         <article class="project-card glass spot reveal">
           <div class="media-pane">
             <div class="media-stage">
@@ -924,7 +942,7 @@
           <div class="info-pane">
             <div>
               <div class="proj-meta">
-                <span class="proj-idx">06 · UNITREE G1 SIM · 核心开发</span>
+                <span class="proj-idx">07 · UNITREE G1 SIM · 核心开发</span>
                 <span class="proj-date">2026.04 – 2026.05</span>
               </div>
               <h3>宇树 G1 家政抓取仿真系统</h3>
@@ -942,7 +960,7 @@
           </div>
         </article>
 
-        <!-- 07 宇树 G1 多技能强化学习仿真 -->
+        <!-- 08 宇树 G1 多技能强化学习仿真 -->
         <article class="project-card glass spot reveal">
           <div class="media-pane">
             <div class="media-stage">
@@ -959,7 +977,7 @@
           <div class="info-pane">
             <div>
               <div class="proj-meta">
-                <span class="proj-idx">07 · UNITREE G1 RL · 核心开发</span>
+                <span class="proj-idx">08 · UNITREE G1 RL · 核心开发</span>
                 <span class="proj-date">2025.10 – 2026.04</span>
               </div>
               <h3>宇树 G1 多技能强化学习仿真（Tree-Learning）</h3>
