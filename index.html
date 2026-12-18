@@ -383,23 +383,114 @@
   }
   .sec-head > span { font-size: 13px; color: var(--muted); padding-bottom: 4px; }
 
+  /* ===== Project category filters & groups ===== */
+  .cat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  .cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 17px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(255,255,255,.045);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+    cursor: pointer;
+    transition: all .25s var(--ease);
+  }
+  .cat-pill:hover {
+    color: var(--text);
+    border-color: rgba(90,216,255,.35);
+    background: rgba(90,216,255,.09);
+    transform: translateY(-2px);
+  }
+  .cat-pill.active {
+    color: #eafaff;
+    border-color: rgba(90,216,255,.55);
+    background: linear-gradient(135deg, rgba(90,216,255,.22), rgba(167,139,250,.18));
+    box-shadow: 0 6px 22px rgba(90,216,255,.18), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .cat-pill .cnt {
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.09);
+    color: inherit;
+  }
+
+  .project-group {
+    margin-bottom: 44px;
+  }
+  .project-group:last-child { margin-bottom: 0; }
+  .project-group.hidden { display: none; }
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+  }
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.2px;
+    color: var(--text);
+  }
+  .group-num {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cyan);
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(90,216,255,.12);
+    border: 1px solid rgba(90,216,255,.32);
+    letter-spacing: .6px;
+  }
+  .group-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
   /* ===== Project cards ===== */
   .projects-stack {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
   }
-  /* 第一个项目做全宽焦点大卡 */
-  .projects-stack > .project-card:first-child { grid-column: 1 / -1; }
-  .projects-stack > .project-card:first-child .info-pane { padding: 40px 44px; }
-  .projects-stack > .project-card:first-child h3 { font-size: 27px; }
-  .projects-stack > .project-card:first-child .bullet-list { font-size: 15px; }
+  .projects-stack.featured-stack {
+    grid-template-columns: 1fr;
+  }
+  .projects-stack.featured-stack > .project-card .info-pane { padding: 34px 38px; }
+  .projects-stack.featured-stack > .project-card h3 { font-size: 23px; }
+  .projects-stack.featured-stack > .project-card .bullet-list { font-size: 14.5px; }
+  .projects-stack.featured-stack > .project-card:not(.no-media) {
+    grid-template-columns: 1.08fr 1fr;
+  }
+  .projects-stack.featured-stack > .project-card:not(.no-media) .media-pane {
+    border-right: 1px solid var(--glass-border);
+    border-bottom: none;
+    min-height: 310px;
+  }
   .project-card {
     scroll-margin-top: 90px;
     border-radius: var(--radius-xl);
     overflow: hidden;
     display: grid;
-    grid-template-columns: 1.08fr 1fr;
+    grid-template-columns: 1fr;
     position: relative;
     transition: transform .4s var(--ease), border-color .35s, box-shadow .4s;
   }
@@ -408,8 +499,8 @@
     border-color: rgba(90,216,255,.32);
     box-shadow: 0 34px 90px rgba(0,0,0,.5), 0 0 0 1px rgba(90,216,255,.1), inset 0 1px 0 rgba(255,255,255,.2);
   }
-  .project-card.no-media { grid-template-columns: 1fr; }
-  .project-card:first-child.no-media {
+  .project-card.no-media {
+    grid-template-columns: 1fr;
     background:
       radial-gradient(ellipse 60% 100% at 85% 0%, rgba(90,216,255,.16), transparent 60%),
       radial-gradient(ellipse 50% 100% at 10% 100%, rgba(167,139,250,.12), transparent 60%),
@@ -441,18 +532,26 @@
     z-index: 2;
   }
   .project-card:hover::after { transform: translateX(120%); }
-  .project-card:not(:first-child):not(.no-media) { grid-template-columns: 1fr; }
-  .project-card:not(:first-child):not(.no-media) .media-pane {
-    order: 0 !important;
+  .projects-stack:not(.featured-stack) > .project-card .media-pane {
     border-right: none;
     border-bottom: 1px solid var(--glass-border);
     min-height: auto;
   }
-  .project-card:not(:first-child):not(.no-media) .info-pane { order: 0 !important; }
-  .project-card:not(:first-child) .info-pane { padding: 22px 24px; }
-  .project-card:not(:first-child) h3 { font-size: 18px; }
-  .project-card:not(:first-child) .bullet-list { font-size: 13px; }
-  .project-card:not(:first-child) .media-stage { min-height: 180px; }
+  .projects-stack:not(.featured-stack) > .project-card .info-pane { padding: 22px 24px; }
+  .projects-stack:not(.featured-stack) > .project-card h3 { font-size: 18px; }
+  .projects-stack:not(.featured-stack) > .project-card .bullet-list { font-size: 13px; }
+  .projects-stack:not(.featured-stack) > .project-card .media-stage { min-height: 185px; }
+
+  .stat-pill.tag-real {
+    color: #9ae8ff;
+    background: linear-gradient(135deg, rgba(90,216,255,.18), rgba(90,216,255,.06));
+    border-color: rgba(90,216,255,.38);
+  }
+  .stat-pill.tag-sim {
+    color: #d8c6ff;
+    background: linear-gradient(135deg, rgba(167,139,250,.18), rgba(167,139,250,.06));
+    border-color: rgba(167,139,250,.36);
+  }
 
   .media-pane {
     position: relative;
@@ -505,12 +604,6 @@
     display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; border: 0;
   }
   #g1-deployment, #g1-navigation { grid-template-rows: auto 1fr; }
-  @media (min-width: 861px) {
-    .projects-stack > .project-card:last-child:nth-child(even) {
-      grid-column: 1 / -1;
-      grid-template-columns: 1.08fr 1fr;
-    }
-  }
 
   .info-pane { padding: 32px 34px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
   .proj-meta {
@@ -650,12 +743,11 @@
   @media (max-width: 860px) {
     .nav-inner { padding-left: 16px; }
     .nav-links a:not(.nav-cta) { display: none; }
-    .projects-stack { grid-template-columns: 1fr; }
+    .projects-stack, .projects-stack.featured-stack > .project-card:not(.no-media) { grid-template-columns: 1fr; }
     .project-card, .two-col { grid-template-columns: 1fr; }
-    .projects-stack > .project-card:first-child .info-pane { padding: 26px 20px; }
-    .projects-stack > .project-card:first-child h3 { font-size: 22px; }
-    .project-card:nth-of-type(even):not(.no-media) .media-pane { order: 0; border-left: none; border-bottom: 1px solid var(--glass-border); }
-    .project-card:nth-of-type(even):not(.no-media) .info-pane { order: 0; }
+    .projects-stack.featured-stack > .project-card .info-pane { padding: 24px 20px; }
+    .projects-stack.featured-stack > .project-card h3 { font-size: 20px; }
+    .projects-stack.featured-stack > .project-card:not(.no-media) .media-pane { border-right: none; border-bottom: 1px solid var(--glass-border); min-height: auto; }
     .media-pane { border-right: none; border-bottom: 1px solid var(--glass-border); }
     .sec-head { flex-direction: column; align-items: flex-start; gap: 10px; }
   }
@@ -751,252 +843,309 @@
         <div>
           <h2>Projects &amp; Demos</h2>
         </div>
-        <span>8 个核心机器人项目 · 按时间倒序展示</span>
+        <span>3 大核心方向 · 8 项机器人工程与研究</span>
       </div>
 
-      <div class="projects-stack">
+      <div class="cat-bar reveal" role="tablist" aria-label="项目方向筛选">
+        <button class="cat-pill active" data-filter="all" onclick="filterProjects('all', this)">全部方向 <span class="cnt">8</span></button>
+        <button class="cat-pill" data-filter="interaction" onclick="filterProjects('interaction', this)">多模态交互与应用 <span class="cnt">2</span></button>
+        <button class="cat-pill" data-filter="manipulation" onclick="filterProjects('manipulation', this)">导航与视觉抓取 <span class="cnt">4</span></button>
+        <button class="cat-pill" data-filter="locomotion" onclick="filterProjects('locomotion', this)">强化学习运动控制 <span class="cnt">2</span></button>
+      </div>
 
-        <!-- 01 多机型机器人演绎工作台 -->
-        <article class="project-card no-media glass spot reveal">
-          <div class="info-pane">
-            <div>
-              <div class="proj-meta">
-                <span class="proj-idx">01 · MULTI-ROBOT DRAMA · 独立开发</span>
-                <span class="proj-date">2026.11 – 至今</span>
-              </div>
-              <h3>多机型机器人演绎工作台</h3>
-              <ul class="bullet-list">
-                <li>基于 React / Three.js / FastAPI 开发跨平台 3D 场控桌面端，支持 25 款机器人预览、多演员排练与互动分支演出。</li>
-                <li>打通 Kimodo 文本生成动作、单卡显存调度、MuJoCo 校验、G1 至 A3/X2 跨机型重定向及 CosyVoice3 离线语音克隆。</li>
-                <li>接入智元 A3（LinkSwarm）与 X2（ROS2）真机接口，封装通用代理 robot_agent 适配多品牌机型，支持一键打包与自动验收。</li>
-              </ul>
-              <div class="stat-strip">
-                <span class="stat-pill">25 款 3D 机型</span>
-                <span class="stat-pill">跨机型重定向</span>
-                <span class="stat-pill">离线桌面安装包</span>
-              </div>
-            </div>
-          </div>
-        </article>
+      <!-- ===== 方向一：多模态交互与机器人应用开发 ===== -->
+      <div class="project-group" data-category="interaction">
+        <div class="group-head reveal">
+          <div class="group-title"><span class="group-num">TRACK 01</span>多模态交互与机器人应用开发</div>
+          <span class="group-sub">独立开发主打 · 跨机型场控工作台与真实课堂落地</span>
+        </div>
 
-        <!-- 02 智元灵犀 X2 机器人课堂授课系统 -->
-        <article class="project-card glass spot reveal">
-          <div class="media-pane">
-            <div class="media-stage" id="x2-stage">
-              <video id="x2-video" controls preload="metadata" poster="assets/x2_cover.jpg">
-                <source src="https://raw.githubusercontent.com/yyf-prog/agibot-competition-materials/main/videos/X2_Classroom_Demo.mp4" type="video/mp4">
-              </video>
-            </div>
-          </div>
-          <div class="info-pane">
-            <div>
-              <div class="proj-meta">
-                <span class="proj-idx">02 · AGIBOT X2 TEACHER · 独立开发</span>
-                <span class="proj-date">2026.10 – 2026.11</span>
-              </div>
-              <h3>智元灵犀 X2 机器人课堂授课系统</h3>
-              <ul class="bullet-list">
-                <li>采用 PC 与机器人三板协同架构，落地课件讲解、语音打断问答、主动提问与断点续讲全流程。</li>
-                <li>将 YOLOv7 部署至板端 TensorRT 识别举手与低头行为，结合位置与衣着线索完成目标点名。</li>
-                <li>两轮真实课堂回收 23 份问卷获高认可，并受邀赴湖南大学公开宣讲展示。</li>
-              </ul>
-              <div class="stat-strip">
-                <span class="stat-pill">三板协同架构</span><span class="stat-pill">语音打断问答</span><span class="stat-pill">YOLOv7 板端点名</span>
-              </div>
-            </div>
-          </div>
-        </article>
+        <div class="projects-stack featured-stack">
 
-        <!-- 03 智元养老服务仿真抓取 Demo -->
-        <article class="project-card glass spot reveal">
-          <div class="media-pane">
-            <div class="media-stage">
-              <video id="elder-video" controls preload="metadata" poster="assets/eldercare_1.jpg">
-                <source src="assets/eldercare_1.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="media-toolbar">
-              <div class="tab-btns">
-                <button class="tab-btn active" onclick="switchVideo('elder-video', 'assets/eldercare_1.mp4', 'assets/eldercare_1.jpg', this)">Demo 1</button>
-                <button class="tab-btn" onclick="switchVideo('elder-video', 'assets/eldercare_2.mp4', 'assets/eldercare_2.jpg', this)">Demo 2</button>
-                <button class="tab-btn" onclick="switchVideo('elder-video', 'assets/eldercare_3.mp4', 'assets/eldercare_3.jpg', this)">Demo 3</button>
-                <button class="tab-btn" onclick="switchVideo('elder-video', 'assets/eldercare_4.mp4', 'assets/eldercare_4.jpg', this)">Demo 4</button>
+          <!-- 01 多机型机器人演绎工作台 -->
+          <article class="project-card no-media glass spot reveal">
+            <div class="info-pane">
+              <div>
+                <div class="proj-meta">
+                  <span class="proj-idx">01 · MULTI-ROBOT DRAMA · 独立开发</span>
+                  <span class="proj-date">2026.11 – 至今</span>
+                </div>
+                <h3>多机型机器人演绎工作台</h3>
+                <ul class="bullet-list">
+                  <li>基于 React / Three.js / FastAPI 开发跨平台 3D 场控桌面端，支持 25 款机器人预览、多演员排练与互动分支演出。</li>
+                  <li>打通 Kimodo 文本生成动作、单卡显存调度、MuJoCo 校验、G1 至 A3/X2 跨机型重定向及 CosyVoice3 离线语音克隆。</li>
+                  <li>接入智元 A3（LinkSwarm）与 X2（ROS2）真机接口，封装通用代理 robot_agent 适配多品牌机型，支持一键打包与自动验收。</li>
+                </ul>
+                <div class="stat-strip">
+                  <span class="stat-pill tag-real">多机型应用产品</span>
+                  <span class="stat-pill">25 款 3D 机型</span>
+                  <span class="stat-pill">跨机型重定向</span>
+                  <span class="stat-pill">离线桌面安装包</span>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="info-pane">
-            <div>
-              <div class="proj-meta">
-                <span class="proj-idx">03 · AGIBOT ELDERCARE · 独立开发</span>
-                <span class="proj-date">2026.08</span>
-              </div>
-              <h3>智元灵犀 X2 养老服务仿真抓取 Demo</h3>
-              <ul class="bullet-list">
-                <li>基于 Unity 与智元灵犀 X2，集成离线 Sherpa-ONNX 语音唤醒与关键词识别、NavMesh 自主导航及抓取控制。</li>
-                <li>完成药瓶、药盒、水杯、牛奶四类康养日常物品的语音触发寻物、导航、抓取与递送仿真（含 4 段实录演示）。</li>
-              </ul>
-              <div class="stat-strip">
-                <span class="stat-pill">养老服务场景</span><span class="stat-pill">仿真抓取与递送</span>
-              </div>
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="g1-deployment" class="project-card glass spot reveal">
-          <div class="media-pane">
-            <div class="media-stage">
-              <video id="g1-real-video" controls playsinline preload="metadata" poster="assets/g1_real_demo.jpg">
-                <source src="assets/g1_real_demo.mp4" type="video/mp4">
-              </video>
-            </div>
-          </div>
-          <div class="info-pane">
-            <div>
-              <div class="proj-meta">
-                <span class="proj-idx">04 · UNITREE G1 REAL · 核心开发</span>
-                <span class="proj-date">2026.05 – 2026.08</span>
-              </div>
-              <h3>宇树 G1 真机抓取快速部署</h3>
-              <ul class="bullet-list">
-                <li>结合自动标注与 SAM 3D 重建，将新物体的抓取部署时间缩短至 30 分钟。</li>
-                <li>用 FoundationPose 跟踪物体的六自由度位姿，完成 G1 真机抓取验证。</li>
-              </ul>
-              <div class="stat-strip">
-                <span class="stat-pill">新物体上线 30 分钟</span><span class="stat-pill">宇树 G1 真机抓取</span><span class="stat-pill">IEEE SMC 一作</span>
+          <!-- 02 智元灵犀 X2 机器人课堂授课系统 -->
+          <article class="project-card glass spot reveal">
+            <div class="media-pane">
+              <div class="media-stage" id="x2-stage">
+                <video id="x2-video" controls preload="metadata" poster="assets/x2_cover.jpg">
+                  <source src="https://raw.githubusercontent.com/yyf-prog/agibot-competition-materials/main/videos/X2_Classroom_Demo.mp4" type="video/mp4">
+                </video>
               </div>
             </div>
-            <div class="card-links">
-              <a class="paper-btn" href="https://arxiv.org/abs/2604.17258" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v16H6.5A2.5 2.5 0 004 21.5V5.5zM8 7h7M8 11h7"/></svg>查看 IEEE SMC 论文 →</a>
+            <div class="info-pane">
+              <div>
+                <div class="proj-meta">
+                  <span class="proj-idx">02 · AGIBOT X2 TEACHER · 独立开发</span>
+                  <span class="proj-date">2026.10 – 2026.11</span>
+                </div>
+                <h3>智元灵犀 X2 机器人课堂授课系统</h3>
+                <ul class="bullet-list">
+                  <li>采用 PC 与机器人三板协同架构，落地课件讲解、语音打断问答、主动提问与断点续讲全流程。</li>
+                  <li>将 YOLOv7 部署至板端 TensorRT 识别举手与低头行为，结合位置与衣着线索完成目标点名。</li>
+                  <li>两轮真实课堂回收 23 份问卷获高认可，实测 45 题准确走通（首句回应 1.77s、续讲 0.60s），受邀赴湖南大学宣讲。</li>
+                </ul>
+                <div class="stat-strip">
+                  <span class="stat-pill tag-real">真机课堂落地</span>
+                  <span class="stat-pill">三板协同架构</span>
+                  <span class="stat-pill">语音打断与断点续讲</span>
+                  <span class="stat-pill">YOLOv7 板端点名</span>
+                </div>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="g1-navigation" class="project-card glass spot reveal">
-          <div class="media-pane">
-            <div class="media-stage">
-              <iframe title="宇树 G1 语音驱动自主导航抓取真机演示" loading="lazy" allowfullscreen
-                src="https://player.bilibili.com/player.html?bvid=BV1JV346BEox&amp;p=1&amp;autoplay=0&amp;danmaku=0"></iframe>
-            </div>
-          </div>
-          <div class="info-pane">
-            <div>
-              <div class="proj-meta">
-                <span class="proj-idx">05 · UNITREE G1 NAV · 核心开发</span>
-                <span class="proj-date">2026.05 – 2026.08</span>
-              </div>
-              <h3>宇树 G1 语音驱动自主导航抓取</h3>
-              <ul class="bullet-list">
-                <li>在复旦合作横向项目中，参与语音驱动导航抓取系统在宇树 G1 真机上的部署。</li>
-                <li>机器人接收语音指令后自主导航到目标位置，在视觉引导下抓取物品并完成递送。</li>
-              </ul>
-              <div class="stat-strip">
-                <span class="stat-pill">语音指令</span><span class="stat-pill">自主导航</span><span class="stat-pill">视觉抓取与递送</span>
-              </div>
-            </div>
-            <div class="card-links">
-              <a class="paper-btn" href="https://www.bilibili.com/video/BV1JV346BEox/" target="_blank" rel="noopener">在 B 站观看 →</a>
-              <a class="paper-btn" href="assets/Joss_Paper_Yifei_Yan.pdf" target="_blank" rel="noopener">查看系统仿真学报论文 →</a>
-            </div>
-          </div>
-        </article>
+        </div>
+      </div>
 
-        <article id="t800" class="project-card glass spot reveal">
-          <div class="media-pane">
-            <div class="media-stage">
-              <video id="t800-video" controls playsinline preload="metadata" poster="assets/t800_demo.jpg">
-                <source src="assets/t800_demo.mp4" type="video/mp4">
-              </video>
-            </div>
-          </div>
-          <div class="info-pane">
-            <div>
-              <div class="proj-meta">
-                <span class="proj-idx">06 · ENGINEAI T800 · 核心开发</span>
-                <span class="proj-date">2026.05 – 2026.06</span>
-              </div>
-              <h3>众擎 T800 强化学习运动控制</h3>
-              <ul class="bullet-list">
-                <li>基于众擎 T800 与 BeyondMimic 在 Isaac Sim 中对拳击踢腿动作进行快速强化学习训练。</li>
-                <li>调优 PD 参数与自然频率后部署至 MuJoCo 实现多动作平滑切换，晋级 2026 URKL 16 强。</li>
-              </ul>
-              <div class="stat-strip">
-                <span class="stat-pill">2026 URKL 16 强</span><span class="stat-pill">Isaac Sim → MuJoCo</span><span class="stat-pill">动作平滑切换</span>
-              </div>
-            </div>
-          </div>
-        </article>
+      <!-- ===== 方向二：人形自主导航与视觉抓取 ===== -->
+      <div class="project-group" data-category="manipulation">
+        <div class="group-head reveal">
+          <div class="group-title"><span class="group-num">TRACK 02</span>人形自主导航与视觉抓取</div>
+          <span class="group-sub">上排真机闭环部署 · 下排高保真场景仿真验证</span>
+        </div>
 
-        <!-- 07 宇树 G1 家政抓取仿真系统 -->
-        <article class="project-card glass spot reveal">
-          <div class="media-pane">
-            <div class="media-stage">
-              <video id="g1-sim-video" controls preload="metadata" poster="assets/g1_sim_1.jpg">
-                <source src="assets/g1_sim_1.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="media-toolbar">
-              <div class="tab-btns">
-                <button class="tab-btn active" onclick="switchVideo('g1-sim-video', 'assets/g1_sim_1.mp4', 'assets/g1_sim_1.jpg', this)">仿真演示 1</button>
-                <button class="tab-btn" onclick="switchVideo('g1-sim-video', 'assets/g1_sim_2.mp4', 'assets/g1_sim_2.jpg', this)">仿真演示 2</button>
-              </div>
-            </div>
-          </div>
-          <div class="info-pane">
-            <div>
-              <div class="proj-meta">
-                <span class="proj-idx">07 · UNITREE G1 SIM · 核心开发</span>
-                <span class="proj-date">2026.04 – 2026.05</span>
-              </div>
-              <h3>宇树 G1 家政抓取仿真系统</h3>
-              <ul class="bullet-list">
-                <li>参与复旦极本复公司家政抓取项目，基于 3D 高斯泼溅搭建高保真家庭仿真场景。</li>
-                <li>在 Unity 中部署宇树 G1 完成感知-导航-抓取全流程适配，实现自然语言驱动自主找物与抓取。</li>
-              </ul>
-              <div class="stat-strip">
-                <span class="stat-pill">3DGS 高保真仿真</span><span class="stat-pill">自然语言驱动闭环</span><span class="stat-pill">系统仿真学报 一作</span>
-              </div>
-            </div>
-            <div class="card-links">
-              <a class="paper-btn" href="assets/Joss_Paper_Yifei_Yan.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v16H6.5A2.5 2.5 0 004 21.5V5.5zM8 7h7M8 11h7"/></svg>查看系统仿真学报论文 →</a>
-            </div>
-          </div>
-        </article>
+        <div class="projects-stack">
 
-        <!-- 08 宇树 G1 多技能强化学习仿真 -->
-        <article class="project-card glass spot reveal">
-          <div class="media-pane">
-            <div class="media-stage">
-              <video id="tree-video" controls playsinline preload="metadata" poster="assets/tree_overview.jpg" src="assets/tree_overview.mp4"></video>
-            </div>
-            <div class="media-toolbar" style="justify-content:flex-end;">
-              <div class="tab-btns">
-                <button class="tab-btn active" onclick="switchVideo('tree-video', 'assets/tree_overview.mp4', 'assets/tree_overview.jpg', this)">技能总览</button>
-                <button class="tab-btn" onclick="switchVideo('tree-video', 'https://yyf-prog.github.io/Tree-learning/auto%20game.mp4', '', this)">马里奥闯关</button>
-                <button class="tab-btn" onclick="switchVideo('tree-video', 'assets/tree_nav.mp4', 'assets/tree_nav.jpg', this)">园林导航</button>
+          <!-- 03 宇树 G1 真机抓取快速部署 -->
+          <article id="g1-deployment" class="project-card glass spot reveal">
+            <div class="media-pane">
+              <div class="media-stage">
+                <video id="g1-real-video" controls playsinline preload="metadata" poster="assets/g1_real_demo.jpg">
+                  <source src="assets/g1_real_demo.mp4" type="video/mp4">
+                </video>
               </div>
             </div>
-          </div>
-          <div class="info-pane">
-            <div>
-              <div class="proj-meta">
-                <span class="proj-idx">08 · UNITREE G1 RL · 核心开发</span>
-                <span class="proj-date">2025.10 – 2026.04</span>
+            <div class="info-pane">
+              <div>
+                <div class="proj-meta">
+                  <span class="proj-idx">03 · UNITREE G1 REAL · 核心开发</span>
+                  <span class="proj-date">2026.05 – 2026.08</span>
+                </div>
+                <h3>宇树 G1 真机抓取快速部署</h3>
+                <ul class="bullet-list">
+                  <li>结合 SAM 自动标注、YOLOv8 微调与 SAM 3D 重建，将新物体的抓取部署流程缩短至 30 分钟。</li>
+                  <li>用 FoundationPose 跟踪 6-DoF 位姿并接入 Unity IK 与 Unitree SDK，完成 G1 真机抓取及涂胶架构复用验证。</li>
+                </ul>
+                <div class="stat-strip">
+                  <span class="stat-pill tag-real">真机部署</span>
+                  <span class="stat-pill">新物体上线 30 分钟</span>
+                  <span class="stat-pill">IEEE SMC 共同一作</span>
+                </div>
               </div>
-              <h3>宇树 G1 多技能强化学习仿真（Tree-Learning）</h3>
-              <ul class="bullet-list">
-                <li>基于宇树 G1 提出多技能持续学习框架，采用“根-支”参数继承实现新技能持续学习且不遗忘旧技能。</li>
-                <li>在 Unity 中制作马里奥式动作切换场景及具身智能小镇自主导航任务，验证多动作丝滑切换与稳定性。</li>
-              </ul>
-              <div class="stat-strip">
-                <span class="stat-pill">根-支参数继承</span><span class="stat-pill">多动作平滑切换</span><span class="stat-pill">Unity 自主导航</span>
+              <div class="card-links">
+                <a class="paper-btn" href="https://arxiv.org/abs/2604.17258" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v16H6.5A2.5 2.5 0 004 21.5V5.5zM8 7h7M8 11h7"/></svg>查看 IEEE SMC 论文 →</a>
               </div>
             </div>
-            <div class="card-links">
-              <a class="mini-link" href="https://yyf-prog.github.io/Tree-learning/" target="_blank" rel="noopener">在线项目主页 →</a>
-            </div>
-          </div>
-        </article>
+          </article>
 
+          <!-- 04 宇树 G1 语音驱动自主导航抓取 -->
+          <article id="g1-navigation" class="project-card glass spot reveal">
+            <div class="media-pane">
+              <div class="media-stage">
+                <iframe title="宇树 G1 语音驱动自主导航抓取真机演示" loading="lazy" allowfullscreen
+                  src="https://player.bilibili.com/player.html?bvid=BV1JV346BEox&amp;p=1&amp;autoplay=0&amp;danmaku=0"></iframe>
+              </div>
+            </div>
+            <div class="info-pane">
+              <div>
+                <div class="proj-meta">
+                  <span class="proj-idx">04 · UNITREE G1 NAV · 核心开发</span>
+                  <span class="proj-date">2026.05 – 2026.08</span>
+                </div>
+                <h3>宇树 G1 语音驱动自主导航抓取</h3>
+                <ul class="bullet-list">
+                  <li>在复旦合作横向项目中参与完成宇树 G1 真机部署，串联 FastLIO 导航、桌前精停与视觉引导抓取递送闭环。</li>
+                  <li>接收语音指令后自主导航至目标桌前，完成位姿冻结、预抓取对准、闭爪后退及自主导航递送。</li>
+                </ul>
+                <div class="stat-strip">
+                  <span class="stat-pill tag-real">真机闭环</span>
+                  <span class="stat-pill">FastLIO + 桌前精停</span>
+                  <span class="stat-pill">视觉抓取递送</span>
+                </div>
+              </div>
+              <div class="card-links">
+                <a class="paper-btn" href="https://www.bilibili.com/video/BV1JV346BEox/" target="_blank" rel="noopener">在 B 站观看真机演示 →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 宇树 G1 家政抓取仿真系统 -->
+          <article class="project-card glass spot reveal">
+            <div class="media-pane">
+              <div class="media-stage">
+                <video id="g1-sim-video" controls preload="metadata" poster="assets/g1_sim_1.jpg">
+                  <source src="assets/g1_sim_1.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="media-toolbar">
+                <div class="tab-btns">
+                  <button class="tab-btn active" onclick="switchVideo('g1-sim-video', 'assets/g1_sim_1.mp4', 'assets/g1_sim_1.jpg', this)">仿真演示 1</button>
+                  <button class="tab-btn" onclick="switchVideo('g1-sim-video', 'assets/g1_sim_2.mp4', 'assets/g1_sim_2.jpg', this)">仿真演示 2</button>
+                </div>
+              </div>
+            </div>
+            <div class="info-pane">
+              <div>
+                <div class="proj-meta">
+                  <span class="proj-idx">05 · UNITREE G1 3DGS SIM · 核心开发</span>
+                  <span class="proj-date">2026.04 – 2026.05</span>
+                </div>
+                <h3>宇树 G1 3DGS 家政抓取仿真系统</h3>
+                <ul class="bullet-list">
+                  <li>基于 3D 高斯泼溅重建真实家庭环境并导入 Unity，通过分层碰撞体与 NavMesh 完成宇树 G1 全流程适配。</li>
+                  <li>实现语音指令驱动自主导航、位置闭环抓取与递送，完成 4 类常见家庭物品共 260 次有效仿真实验与失败分析。</li>
+                </ul>
+                <div class="stat-strip">
+                  <span class="stat-pill tag-sim">仿真验证</span>
+                  <span class="stat-pill">3DGS 高保真场景</span>
+                  <span class="stat-pill">260 次实验 · 系统仿真学报一作</span>
+                </div>
+              </div>
+              <div class="card-links">
+                <a class="paper-btn" href="assets/Joss_Paper_Yifei_Yan.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v16H6.5A2.5 2.5 0 004 21.5V5.5zM8 7h7M8 11h7"/></svg>查看系统仿真学报论文 →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 智元养老服务仿真抓取 Demo -->
+          <article class="project-card glass spot reveal">
+            <div class="media-pane">
+              <div class="media-stage">
+                <video id="elder-video" controls preload="metadata" poster="assets/eldercare_1.jpg">
+                  <source src="assets/eldercare_1.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="media-toolbar">
+                <div class="tab-btns">
+                  <button class="tab-btn active" onclick="switchVideo('elder-video', 'assets/eldercare_1.mp4', 'assets/eldercare_1.jpg', this)">Demo 1</button>
+                  <button class="tab-btn" onclick="switchVideo('elder-video', 'assets/eldercare_2.mp4', 'assets/eldercare_2.jpg', this)">Demo 2</button>
+                  <button class="tab-btn" onclick="switchVideo('elder-video', 'assets/eldercare_3.mp4', 'assets/eldercare_3.jpg', this)">Demo 3</button>
+                  <button class="tab-btn" onclick="switchVideo('elder-video', 'assets/eldercare_4.mp4', 'assets/eldercare_4.jpg', this)">Demo 4</button>
+                </div>
+              </div>
+            </div>
+            <div class="info-pane">
+              <div>
+                <div class="proj-meta">
+                  <span class="proj-idx">06 · AGIBOT ELDERCARE SIM · 独立开发</span>
+                  <span class="proj-date">2026.08</span>
+                </div>
+                <h3>智元灵犀 X2 养老服务仿真抓取 Demo</h3>
+                <ul class="bullet-list">
+                  <li>基于 Unity 与智元灵犀 X2，集成离线 Sherpa-ONNX 语音唤醒与关键词识别、NavMesh 自主导航及抓取控制。</li>
+                  <li>完成药瓶、药盒、水杯、牛奶四类康养日常物品的语音触发寻物、导航、抓取与递送仿真（含 4 段实录演示）。</li>
+                </ul>
+                <div class="stat-strip">
+                  <span class="stat-pill tag-sim">仿真验证</span>
+                  <span class="stat-pill">离线 Sherpa-ONNX 唤醒</span>
+                  <span class="stat-pill">养老服务场景</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ===== 方向三：强化学习运动控制与跨仿真部署 ===== -->
+      <div class="project-group" data-category="locomotion">
+        <div class="group-head reveal">
+          <div class="group-title"><span class="group-num">TRACK 03</span>强化学习运动控制与跨仿真部署</div>
+          <span class="group-sub">高动态全身模仿学习、多技能持续学习与 Sim-to-Sim 迁移</span>
+        </div>
+
+        <div class="projects-stack">
+
+          <!-- 07 众擎 T800 强化学习运动控制 -->
+          <article id="t800" class="project-card glass spot reveal">
+            <div class="media-pane">
+              <div class="media-stage">
+                <video id="t800-video" controls playsinline preload="metadata" poster="assets/t800_demo.jpg">
+                  <source src="assets/t800_demo.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <div class="info-pane">
+              <div>
+                <div class="proj-meta">
+                  <span class="proj-idx">07 · ENGINEAI T800 · 核心开发</span>
+                  <span class="proj-date">2026.05 – 2026.06</span>
+                </div>
+                <h3>众擎 T800 强化学习运动控制</h3>
+                <ul class="bullet-list">
+                  <li>基于众擎 T800 与 BeyondMimic 在 Isaac Sim 中对拳击、踢腿等高动态全身动作进行强化学习训练。</li>
+                  <li>调优关节 PD 参数与自然频率后部署至 MuJoCo 实现多动作平滑切换，晋级 2026 URKL 16 强。</li>
+                </ul>
+                <div class="stat-strip">
+                  <span class="stat-pill">2026 URKL 16 强</span>
+                  <span class="stat-pill">Isaac Sim → MuJoCo</span>
+                  <span class="stat-pill">PD / 自然频率调优</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 08 宇树 G1 多技能强化学习仿真 -->
+          <article class="project-card glass spot reveal">
+            <div class="media-pane">
+              <div class="media-stage">
+                <video id="tree-video" controls playsinline preload="metadata" poster="assets/tree_overview.jpg" src="assets/tree_overview.mp4"></video>
+              </div>
+              <div class="media-toolbar" style="justify-content:flex-end;">
+                <div class="tab-btns">
+                  <button class="tab-btn active" onclick="switchVideo('tree-video', 'assets/tree_overview.mp4', 'assets/tree_overview.jpg', this)">技能总览</button>
+                  <button class="tab-btn" onclick="switchVideo('tree-video', 'https://yyf-prog.github.io/Tree-learning/auto%20game.mp4', '', this)">马里奥闯关</button>
+                  <button class="tab-btn" onclick="switchVideo('tree-video', 'assets/tree_nav.mp4', 'assets/tree_nav.jpg', this)">园林导航</button>
+                </div>
+              </div>
+            </div>
+            <div class="info-pane">
+              <div>
+                <div class="proj-meta">
+                  <span class="proj-idx">08 · UNITREE G1 RL · 核心开发</span>
+                  <span class="proj-date">2025.10 – 2026.04</span>
+                </div>
+                <h3>宇树 G1 多技能强化学习仿真（Tree-Learning）</h3>
+                <ul class="bullet-list">
+                  <li>基于宇树 G1 提出多技能持续学习框架，采用“根-支”参数继承实现新技能持续学习且防止灾难性遗忘。</li>
+                  <li>在 Unity 中制作马里奥式动作切换场景及具身智能小镇自主导航任务，验证多动作丝滑切换与稳定性。</li>
+                </ul>
+                <div class="stat-strip">
+                  <span class="stat-pill">根-支参数继承</span>
+                  <span class="stat-pill">多动作平滑切换</span>
+                  <span class="stat-pill">Unity 自主导航</span>
+                </div>
+              </div>
+              <div class="card-links">
+                <a class="mini-link" href="https://yyf-prog.github.io/Tree-learning/" target="_blank" rel="noopener">在线项目主页 →</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
       </div>
 
     </section>
@@ -1015,7 +1164,7 @@
             <h3>学术论文</h3>
           </div>
           <ul class="list-clean">
-            <li><span><strong>IEEE SMC 国际会议</strong> · 第一作者</span><span class="badge-status">已接收</span></li>
+            <li><span><strong>IEEE SMC 国际会议</strong> · 共同第一作者（第一顺位）</span><span class="badge-status">已接收</span></li>
             <li><span><strong>《系统仿真学报》</strong> · 第一作者</span><span class="badge-status">已录用</span></li>
           </ul>
         </div>
@@ -1051,6 +1200,17 @@
   </div>
 
 <script>
+  /* ===== 项目方向筛选 ===== */
+  function filterProjects(cat, btn) {
+    document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.project-group').forEach(g => {
+      const show = (cat === 'all' || g.dataset.category === cat);
+      g.classList.toggle('hidden', !show);
+      if (show) g.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    });
+  }
+
   /* ===== 原有视频/演示切换交互 ===== */
   function switchVideo(videoId, src, poster, btn) {
     const v = document.getElementById(videoId);
